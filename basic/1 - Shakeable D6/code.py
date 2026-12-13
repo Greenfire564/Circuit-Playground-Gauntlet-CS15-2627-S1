@@ -1,21 +1,17 @@
-"""Task Overview:
-Whenever user shakes the Circuit Playground Express:
-    - A random integer is chosen between 1-6.
-    - The Circuit Playground Express lights up that many NeoPixels in a color of your choice.
-"""
-from adafruit_circuitplayground.express import cpx
+import random
+import time
+from adafruit_circuitplayground import cp
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+cp.pixels.brightness = 0.2
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    if cp.shake():
+        roll = random.randint(1, 6)
+        print("Rolled:", roll)
+
+        cp.pixels.fill((0, 0, 0))
+
+        for i in range(roll):
+            cp.pixels[i] = (0, 255, 0)
+
+        time.sleep(0.5)

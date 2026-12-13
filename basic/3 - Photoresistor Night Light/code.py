@@ -1,25 +1,12 @@
-"""Task Overview:
-Whenever the light detected by the Circuit Playground Express drops below a certain threshold:
-    - The NeoPixels light up.
+import time
+from adafruit_circuitplayground import cp
 
-Whenever the light detected rises above a certain threshold:
-    - The NeoPixels turn off.
-You may choose the threshold value so that the program works in an expected way.
-"""
-
-from adafruit_circuitplayground.express import cpx
-
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+cp.pixels.brightness = 0.2
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    print("Light:", cp.light)
+    if cp.light < 50:
+        cp.pixels.fill((255, 200, 100))
+    else:
+        cp.pixels.fill((0, 0, 0))
+    time.sleep(0.2)

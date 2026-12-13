@@ -1,33 +1,28 @@
-"""Task Overview:
-Your Circuit Playground will represent binary numbers using the NeoPixels and then print the converted value as a base 10 number to the terminal.
-    - 0 will be represented by a blank NeoPixel
-    - 1 will be represented by a white NeoPixel
-    - The Circuit Playground will start blank, waiting for input.
-Starting from pixel 0, the circuit playground will do the following:
-    - When Button A is pressed, the next NeoPixel will be a 0.
-    - When Button B is pressed, the next NeoPixel will be a 1.
-    - When all 10 values have been assigned, convert the number to base 10 and print it to the terminal
+import time
+from adafruit_circuitplayground import cp
 
-If you have a binary number stored as a string, such as this:
-"1011010010"
-
-You can convert it to a decimal value like this:
-value = int("1011010010", 2)
-"""
-
-from adafruit_circuitplayground.express import cpx
-
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+cp.pixels.brightness = 0.2
+bits = []
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    if len(bits) < 10:
+        if cp.button_a:
+            bits.append(0)
+            cp.pixels[len(bits) - 1] = (0, 0, 0)
+            print("Bits:", bits)
+            time.sleep(0.25)
+
+        if cp.button_b:
+            bits.append(1)
+            cp.pixels[len(bits) - 1] = (0, 255, 255)
+            print("Bits:", bits)
+            time.sleep(0.25)
+    else:
+        decimal = 0
+        for bit in bits:
+            decimal = decimal * 2 + bit
+        print("Binary:", "".join(str(b) for b in bits))
+        print("Decimal:", decimal)
+        time.sleep(2.0)
+        bits = []
+        cp.pixels.fill((0, 0, 0))

@@ -1,29 +1,28 @@
-"""Task Overview:
-Whenever user touches a capacitive touch pad:
-    - The associated NeoPixel turns on or off, switching between its current state.
-    - The associated NeoPixels are as follows:
-        - A1 - 5, 6
-        - A2 - 7, 8
-        - A3 - 9
-        - A4 - 0
-        - A5 - 1, 2
-        - A6 - 3
-        - A7 - 4
-"""
+import time
+from adafruit_circuitplayground import cp
 
-from adafruit_circuitplayground.express import cpx
+cp.pixels.brightness = 0.2
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+pads = [cp.touch_A1, cp.touch_A2, cp.touch_A3, cp.touch_A4, cp.touch_A5, cp.touch_A6, cp.touch_A7, cp.touch_TX]
+colors = [
+    (255, 0, 0),
+    (255, 127, 0),
+    (255, 255, 0),
+    (0, 255, 0),
+    (0, 255, 255),
+    (0, 0, 255),
+    (128, 0, 255),
+    (255, 0, 128),
+]
+states = [False] * 8
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    for i in range(8):
+        if pads[i]:
+            states[i] = not states[i]
+            if states[i]:
+                cp.pixels[i] = colors[i]
+            else:
+                cp.pixels[i] = (0, 0, 0)
+            time.sleep(0.25)
+    time.sleep(0.05)
